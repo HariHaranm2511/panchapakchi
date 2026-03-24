@@ -1,0 +1,39 @@
+<!--
+  Generated template for the Users page.
+
+  See http://ionicframework.com/docs/v2/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+  <ion-navbar color="transparent">
+		<ion-title>
+	    	{{"Users" | translate }}
+		</ion-title>
+		<ion-buttons end>
+			<button ion-button icon-left (click)="goToHomePage()">
+			  	<ion-icon name="person-add"></ion-icon>
+			  	{{"Add" | translate }}
+			</button>
+		</ion-buttons>
+	</ion-navbar>
+</ion-header>
+
+
+<ion-content>
+	<ion-list radio-group [(ngModel)]="selectedUser">
+		<ion-item-sliding *ngFor="let user of users">
+			<button ion-item>
+				<ion-label *ngIf="user.actionMethod=='nameBased'">{{user.userName}} ({{"Name Based" | translate }})</ion-label>
+      			<ion-label *ngIf="user.actionMethod=='nakshatraBased'">{{user.userName}} ({{"Based On Nakshatra" | translate }})</ion-label>
+      			<ion-label *ngIf="user.actionMethod=='birthBased'">{{user.userName}} ({{"Based On Birth Details" | translate }})</ion-label>
+				<ion-radio value="{{user.userId}}" (ionSelect)="userChanged($event)"></ion-radio>
+			</button>
+			<ion-item-options side="right">
+				<button ion-button color="danger" [disabled]="user.activeInd" (click)="deleteUser(user)">
+					<ion-icon name="trash"></ion-icon>
+					{{"Delete" | translate }}
+				</button>
+			</ion-item-options>
+		</ion-item-sliding>
+	</ion-list>
+</ion-content>

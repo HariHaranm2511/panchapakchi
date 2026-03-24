@@ -1,0 +1,26 @@
+<ion-header>
+
+  <ion-navbar color="transparent">
+    <ion-title>{{"Name Based" | translate }}</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+    <form [formGroup]="pageForm" (ngSubmit)="goToBirdPage()">
+      <ion-item *ngIf="global.english">
+        <ion-label stacked color="dark" class="english">{{"Name" | translate }}</ion-label>
+        <ion-input class="english" type="text" formControlName="userName" ></ion-input>
+      </ion-item>
+      <ion-item *ngIf="global.tmlhd">
+        <ion-label stacked color="dark" class="tamil" >{{"Name" | translate }}</ion-label>
+        <ion-input type="text" formControlName="userName" class="tamil" ></ion-input>
+      </ion-item>
+      <ion-item *ngIf="!pageForm.controls.userName.valid  && (pageForm.controls.userName.dirty)">
+        <p>{{"Please enter a valid name" | translate }}.</p>
+      </ion-item>
+      <br>
+      <button ion-button type="submit" [disabled]="!pageForm.valid" full round block>{{"Go" | translate }} !</button>
+    </form>
+</ion-content>

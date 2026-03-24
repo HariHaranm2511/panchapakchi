@@ -1,0 +1,33 @@
+page-daylist {
+
+	.Rule {
+		color: #85C42D;
+	}
+	.Eat {
+		color: #56C14D;
+	}
+	.Walk {
+		color: #F2BD15;
+	}
+	.Sleep {
+		color: #F47E1E;
+	}
+	.Die {
+		color: #F94537;
+	}
+
+	.birdAtions, .dateTime {
+		text-align: justify;
+	    line-height: 1.5;
+	    font-family: 'Raleway', sans-serif;
+		font-weight: 600;
+	}
+
+	@media screen and (min-width: 600px) {
+		.birdAtions, .dateTime {
+			font-size: 20px !important;
+			font-family: 'Raleway', sans-serif;
+			font-weight: 600;
+		}
+	}
+}

@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-navbar color="transparent">
+    <ion-title>
+    	{{"Daily List" | translate }}
+	</ion-title>
+    <ion-buttons end>
+		<button ion-button menuToggle icon-only>
+			<ion-icon name="more"></ion-icon>
+		</button>
+	</ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+<ion-content>
+	<ion-list>
+	  <button ion-item *ngFor="let action of global.dailylist" (click)="actionSelected(action)">
+	    <p class="{{action.action}} birdAtions">{{"BIRD ACTION" | translate }}: {{action.action  | translate }}</p>
+
+	    <p class="{{action.action}} dateTime" *ngIf="global.enactiontime">
+		    {{mjs(action.startDateTime).local() | amDateFormat: 'MMM' | translate }} 
+		    {{mjs(action.startDateTime).local() | amDateFormat: 'D, YYYY'}} 
+		    ({{mjs(action.startDateTime).local() | amDateFormat: 'hh:mm A'}} - 
+		    {{mjs(action.endDateTime).local() | amDateFormat: 'hh:mm A'}})
+	    </p>
+	    <p class="{{action.action}} dateTime" *ngIf="hiactiontime(action.startDateTime) && global.hiactiontime">
+		    {{mjs(action.startDateTime).local() | amDateFormat: 'MMM' | translate }} 
+		    {{mjs(action.startDateTime).local() | amDateFormat: 'D, YYYY'}} 
+		    ({{sTime1}} {{mjs(action.startDateTime).local() | amDateFormat: 'hh:mm'}} - 
+		    {{mjs(action.endDateTime).local() | amDateFormat: 'hh:mm'}} {{'up' | translate }})
+	    </p>
+	    <p class="{{action.action}} dateTime" *ngIf="tmactionstime(action.startDateTime) && global.tmactiontime">
+		    {{mjs(action.startDateTime).local() | amDateFormat: 'MMM' | translate }} 
+		    {{mjs(action.startDateTime).local() | amDateFormat: 'D, YYYY'}} 
+		    ({{sTime}} {{mjs(action.startDateTime).local() | amDateFormat: 'hh:mm'}} - 
+		    {{mjs(action.endDateTime).local() | amDateFormat: 'hh:mm'}} {{'up' | translate }})
+	    </p>
+	  </button>
+
+	</ion-list>
+</ion-content>

@@ -1,0 +1,51 @@
+<ion-menu [content]="content" side="right" swipeEnabled="true">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title><ion-icon name="person"></ion-icon> {{ global.userName}}</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content padding>
+  		<ion-list>
+	     	<ion-list-header>
+	    		{{"Language" | translate }}
+	  		</ion-list-header>
+	  		<ion-item (click)="language('english')" class="menu-list">English</ion-item>
+	  		<ion-item (click)="language('tamil')" class="menu-list">தமிழ்</ion-item>
+	  		<ion-item (click)="language('hindi')" class="menu-list">हिंदी</ion-item>
+    	</ion-list>
+    <ion-list>
+      <button ion-item icon-left (click)='openUsersPage()'>
+        <ion-icon name="people"></ion-icon>{{"Add User" | translate }}
+      </button>
+      <button ion-item icon-left (click)='presentActionSheet()'>
+        <ion-icon name="share"></ion-icon>{{"Share" | translate }}
+      </button>
+      <button showWhen="android" ion-item icon-left (click)="openNotificationPage()">
+        <ion-icon name="notifications"></ion-icon>
+        {{"Notification" | translate }}
+      </button>
+      <button ion-item icon-left (click)="openOtherAppsPagePage()">
+        <ion-icon name="appstore"></ion-icon>
+        {{"Other App" | translate }}
+      </button>
+      <button ion-item icon-left (click)="openSupportPagePage()">
+        <ion-icon name="mail"></ion-icon>
+        {{"Mail Us" | translate }}
+      </button>
+      <button ion-item icon-left (click)="removeAds()">
+        <ion-icon name="md-megaphone"></ion-icon>
+        {{"Remove ads" | translate }}
+      </button>
+      <button ion-item icon-left (click)="openHowtousePagePage()">
+        <ion-icon name="help-circle"></ion-icon>
+        {{"Help" | translate }}
+      </button>
+      <button ion-item icon-left (click)="openAboutPage()">
+        <ion-icon name="information-circle"></ion-icon>
+        {{"About" | translate }}
+      </button>
+    </ion-list>
+  </ion-content>
+</ion-menu>
+
+<ion-nav [root]="rootPage" #content swipeBackEnabled="false"></ion-nav>

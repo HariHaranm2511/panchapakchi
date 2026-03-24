@@ -1,0 +1,77 @@
+page-about {
+	p {
+		text-align: justify;
+		font-weight: normal;
+	    line-height: 1.5;
+	    color: #222;
+	}
+
+	.cardImg{
+		margin-top: auto;
+		margin-left: auto;
+		margin-right: auto;
+		margin-bottom: 10px;
+		width: 40%;
+	}
+
+	p {
+		padding-bottom: 10px;
+	}
+
+	.text-align-center {
+		text-align: center;
+	}
+
+	.note {
+		font-weight: bolder;
+	}
+
+	table {
+		width: 100%;
+		text-align: center;
+		margin-bottom: 10px;
+	}
+
+	tr,td {
+    	border: 1px solid black;
+	}
+
+	.table_hdr {
+		height: 30px;
+		font-weight: bolder;
+	}
+	.table_ctn {
+		height: 25px;
+	}
+	.table_sub_hdr {
+		font-weight: bolder;
+	}
+
+	@media only screen and (min-width:320px) and (max-width:359px) {
+		
+	}
+	@media only screen and (min-width:360px) and (max-width:382px) {
+		
+	}
+	@media only screen and (min-width:383px) and (max-width:419px) {
+		
+	}
+	@media only screen and (min-width:420px) and (max-width:479px) {
+		
+	}
+	@media only screen and (min-width:480px) and (max-width:599px) {
+		
+	}
+	@media only screen and (min-width:600px) and (max-width:719px) {
+		
+	}
+	@media only screen and (min-width:720px) and (max-width:767px) {
+		
+	}
+	@media only screen and (min-width:768px) and (max-width:799px) {
+		
+	}
+	@media only screen and (min-width:800px) and (max-width:1023px) {
+		
+	}
+}

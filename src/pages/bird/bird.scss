@@ -1,0 +1,276 @@
+page-bird {
+
+	.scroll-content {
+		overflow-y: hidden;
+	}
+
+	.ctn-hdr {
+		text-align: center;
+		font-family: 'Raleway', sans-serif;
+		font-weight: bold;
+		position: relative;
+		width: 100%;
+		top: 5px;
+	}
+
+	.ctn-hdr ion-icon {
+		position: relative;
+    	top: 10px;
+	}
+
+	.ctn-hdr div {
+		padding-bottom: 8px;
+	}
+
+	.bird-action-datatime {
+		font-family: 'Raleway', sans-serif;
+		font-weight: 600;
+		position: relative;
+		width: 100%;
+		top: 20px;
+	}
+
+	.bird-action-datatime div {
+		position: relative;
+		left: 15%;
+	}
+
+	.bird-action-datatime .meater-img {
+		position: absolute;
+	    width: 18%;
+	    left: 0px;
+	    top: 0px;
+	}
+
+	.bird-action-datatime .bird-action-time {
+		position: relative;
+		left: 28%;
+	}
+
+	.bird-action-datatime .bird-action {
+		position: relative;
+		left: 25%;
+		margin-top: 5px;
+	}
+	
+	.Rooster {
+		background-image: url('../img/5 Birds/Cock.png');
+		background-repeat:no-repeat;
+		background-size:cover;
+		overflow:hidden;
+		color: #bb3109;
+		background-size: 80%;
+		background-position: 70% 70%;
+	}
+	.Crow {
+		background-image: url('../img/5 Birds/Crow.png');
+		background-repeat:no-repeat;
+		background-size:cover;
+		overflow:hidden;
+		color: #000000;
+		background-size: 80%;
+		background-position: 70% 45%;
+	}
+	.Owl {
+		background-image: url('../img/5 Birds/Owl.png');
+		background-repeat:no-repeat;
+		background-size:cover;
+		overflow:hidden;
+		color: #b45611;
+		background-size: 60%;
+		background-position: 80% 63%;
+	}
+	.Peacock {
+		background-image: url('../img/5 Birds/Peacock.png');
+		background-repeat:no-repeat;
+		background-size:cover;
+		overflow:hidden;
+		color: #084596;
+		background-size: 80%;
+		background-position: 80% 50%;
+	}
+	.Vulture {
+		background-image: url('../img/5 Birds/vulture.png');
+		background-repeat:no-repeat;
+		background-size:cover;
+		overflow:hidden;
+		color: #7B4D00;
+		background-size: 75%;
+		background-position: 70% 65%;
+	}
+
+	ion-slide div {
+		text-align: justify;
+	}
+
+	ion-slide .slide-good-to-do-hdr, .slide-good-to-avoid-hdr {
+		font-family: 'Raleway', sans-serif;
+		font-weight: bold;
+		
+	}
+
+	ion-slide .bird-action-time {
+		position: relative;
+		margin-left: 20%;
+	}
+
+	ion-slide .bird-action {
+		position: relative;
+		margin-left: 20%;
+	}
+
+	ion-slide .good-to-do, .good-to-avoid {
+		position: relative;
+		
+	}
+
+	ion-slide .slide-good-to-do-hdr {
+		position: relative;
+		margin-top: 15%;
+	}
+
+	ion-slide .good-to-do {
+		background:rgba(255,255,255, 0.6);
+		position: relative;
+		margin-top: 2%;
+		color: #000000;
+		padding-top: 2%;
+		padding-bottom: 2%;
+	}
+
+	ion-slide .slide-good-to-avoid-hdr {
+		position: relative;
+		margin-top: 4%;
+	}
+
+	ion-slide .good-to-avoid {
+		background:rgba(255,255,255, 0.6);
+		position: relative;
+		margin-top: 2%;
+		color: #000000;
+		padding-top: 2%;
+		padding-bottom: 2%;
+
+	}
+
+	.ctn-foo {
+		font-size: 2em;
+		font-family: 'Raleway', sans-serif;
+		font-weight: bold;
+		width: 100%;
+	}
+
+	.ctn-foo .previous-action {
+		position: absolute;
+		bottom: 0px;
+		left: 0px;
+		margin: 2%;
+	}
+
+	.ctn-foo .next-action {
+		position: absolute;
+		bottom: 0px;
+		right: 0px;
+		margin: 2%;
+	}
+
+	.Rule {
+		color: #85C42D;
+	}
+	.Eat {
+		color: #56C14D;
+	}
+	.Walk {
+		color: #F2BD15;
+	}
+	.Sleep {
+		color: #F47E1E;
+	}
+	.Die {
+		color: #F94537;
+	}
+
+	.swiper-slide {
+		font-size : 15px;
+	}
+
+	// Small
+	@media screen and (max-width: 320px) {
+		.Rooster {
+			background-image: url('../img/5 Birds/Cock.png');
+			background-repeat:no-repeat;
+			background-size:cover;
+			overflow:hidden;
+			color: #bb3109;
+			background-size: 70%;
+			background-position: 70% 70%;
+		}
+		.Crow {
+			background-image: url('../img/5 Birds/Crow.png');
+			background-repeat:no-repeat;
+			background-size:cover;
+			overflow:hidden;
+			color: #000000;
+			background-size: 70%;
+			background-position: 70% 45%;
+		}
+		.Owl {
+			background-image: url('../img/5 Birds/Owl.png');
+			background-repeat:no-repeat;
+			background-size:cover;
+			overflow:hidden;
+			color: #b45611;
+			background-size: 50%;
+			background-position: 80% 63%;
+		}
+		.Peacock {
+			background-image: url('../img/5 Birds/Peacock.png');
+			background-repeat:no-repeat;
+			background-size:cover;
+			overflow:hidden;
+			color: #084596;
+			background-size: 70%;
+			background-position: 80% 50%;
+		}
+		.Vulture {
+			background-image: url('../img/5 Birds/vulture.png');
+			background-repeat:no-repeat;
+			background-size:cover;
+			overflow:hidden;
+			color: #7B4D00;
+			background-size: 65%;
+			background-position: 70% 65%;
+		}
+	}
+
+	@media only screen and (min-width:320px) and (max-width:359px) {
+		
+	}
+	@media only screen and (min-width:360px) and (max-width:382px) {
+
+	}
+	@media only screen and (min-width:383px) and (max-width:419px) {
+		
+	}
+	@media only screen and (min-width:420px) and (max-width:479px) {
+		
+	}
+	@media only screen and (min-width:480px) and (max-width:599px) {
+		
+	}
+	@media only screen and (min-width:600px) and (max-width:719px) {
+		body.bird-action-datatime * {
+			font-size:10px !important;
+		}
+	}
+	@media only screen and (min-width:720px) and (max-width:767px) {
+		
+	}
+	@media only screen and (min-width:768px) and (max-width:799px) {
+		
+	}
+	@media only screen and (min-width:800px) and (max-width:1023px) {
+		
+	}
+	
+}

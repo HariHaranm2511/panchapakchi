@@ -1,0 +1,122 @@
+// http://ionicframework.com/docs/v2/theming/
+
+
+// App Global Sass
+// --------------------------------------------------
+// Put style rules here that you want to apply globally. These
+// styles are for the entire app and not just one component.
+// Additionally, this file can be also used as an entry point
+// to import other Sass files to be included in the output CSS.
+//
+// Shared Sass variables, which can be used to adjust Ionic's
+// default Sass variables, belong in "theme/variables.scss".
+//
+// To declare rules for a specific mode, create a child rule
+// for the .md, .ios, or .wp mode classes. The mode class is
+// automatically applied to the <body> element in the app.
+
+
+ion-navbar {
+	background: none;
+	background-image: url(../img/Top-Strip.png);
+	background-repeat:no-repeat;
+	background-size:cover;
+	overflow:hidden;
+	color: white;
+}
+
+[icon-left] ion-icon {
+    line-height: 1em;
+}
+
+.ios ion-content {
+	background-color: #fff;
+}
+
+@media screen and (min-width: 320px) {
+	body ion-content *, body ion-content ion-item *, body ion-content table *, body ion-content h3, body ion-content h6, body ion-content p, body ion-slides *, body ion-card ion-card-header *, body ion-card ion-card-content * {
+		font-size: 15px;
+	}
+
+	body .ctn-hdr *, body .bird-action-datatime * {
+		font-size: 12px;
+	}
+
+	body .ctn-foo * {
+		font-size: 13px;	
+	}
+	.tamil {
+		font-size: 11px !important;
+	}
+	.english {
+		font-size: 15px !important;
+	}
+	.gtdheader {
+		font-size: 13px !important;
+	}
+}
+
+@media screen and (min-width: 412px) {
+	body ion-content *, body ion-content ion-item *, body ion-content table *, body ion-content h3, body ion-content h6, body ion-content p, body ion-slides *, body ion-card ion-card-header *, body ion-card ion-card-content * {
+		font-size: 17px;
+	}
+	body .ctn-hdr *, body .bird-action-datatime * {
+		font-size: 15px;
+	}
+	body .ctn-foo * {
+		font-size: 15px;	
+	}
+
+	.tamil {
+		font-size: 12px !important;
+	}
+	.english {
+		font-size: 17px !important;
+	}
+	.gtdheader {
+		font-size: 14px !important;
+	}
+}
+
+@media screen and (min-width: 600px) {
+	body ion-content *, body ion-content ion-item *, body ion-content table *, body ion-content h3, body ion-content h6, body ion-content p, body ion-slides *, body ion-card ion-card-header *, body ion-card ion-card-content * {
+		font-size: 23px !important;
+	}
+
+	body .ctn-hdr *, body .bird-action-datatime * {
+		font-size: 23px;
+	}
+
+	body .ctn-foo * {
+		font-size: 20px;	
+	}
+	.tamil {
+		font-size: 18px !important;
+	}
+	.english {
+		font-size: 23px !important;
+	}
+	.gtdheader {
+		font-size: 19px !important;
+	}
+}
+
+@media screen and (min-width: 800px) {
+	body ion-content *, body ion-content ion-item *, body ion-content table *, body ion-content h3, body ion-content h6, body ion-content p, body ion-slides *, body ion-card ion-card-header *, body ion-card ion-card-content * {
+		font-size: 31px !important;
+	}
+
+	body .ctn-hdr *, body .bird-action-datatime * {
+		font-size: 31px;
+	}
+
+	body .ctn-foo * {
+		font-size: 28px;	
+	}
+	.tamil {
+		font-size: 28px !important;
+	}
+	.gtdheader {
+		font-size: 30px !important;
+	}
+}

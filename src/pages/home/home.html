@@ -1,0 +1,76 @@
+<ion-header>
+  <ion-navbar color="transparent">
+    <ion-title>
+      {{"Panchapakshi" | translate }}
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+  <div *ngIf="global.enhome" class="enhome">
+    
+    <h3>{{ "Welcome to Panchapakshi!" | translate }}</h3>
+    
+    <h6>
+      {{ "Now you have installed the app, you can start using Panchapakshi app based on any 1 of the 3 options listed below." | translate }}
+    </h6>
+
+    <h6>
+      {{ "Choose an option of your choice to proceed." | translate }}
+    </h6>
+    
+    <br>
+
+    <ion-list radio-group [(ngModel)]="serviceType">
+      <ion-item color="itemTrasparent">
+        <ion-label>{{ "Name" | translate }}</ion-label>
+        <ion-radio value='nameBased' class="service-type"></ion-radio>
+      </ion-item>
+      
+      <ion-item color="itemTrasparent">
+        <ion-label>{{ "Nakshatra" | translate }}</ion-label>
+        <ion-radio value='nakshatraBased' class="service-type"></ion-radio>
+      </ion-item>
+
+      <ion-item color="itemTrasparent">
+        <ion-label>{{"Birth Details" | translate }}<span class="prefered"> ({{"Prefered" | translate }})</span></ion-label>
+        <ion-radio value='birthBased' class="service-type"></ion-radio>
+      </ion-item>
+    </ion-list>
+    <br>
+    <button ion-button full round (click)="nextPage(serviceType)">{{"Next" | translate }} !</button>
+  </div>
+
+  <div  *ngIf="global.tmhome" class="tmhome">
+  <h3>{{ "Welcome to Panchapakshi!" | translate }}</h3>
+  
+  <h6>
+    {{ "Now you have installed the app, you can start using Panchapakshi app based on any 1 of the 3 options listed below." | translate }}
+  </h6>
+
+  <h6>
+    {{ "Choose an option of your choice to proceed." | translate }}
+  </h6>
+  
+  <br>
+
+  <ion-list radio-group [(ngModel)]="serviceType">
+    <ion-item color="itemTrasparent">
+      <ion-label>{{ "Name" | translate }}</ion-label>
+      <ion-radio value='nameBased' class="service-type"></ion-radio>
+    </ion-item>
+    
+    <ion-item color="itemTrasparent">
+      <ion-label>{{ "Nakshatra" | translate }}</ion-label>
+      <ion-radio value='nakshatraBased' class="service-type"></ion-radio>
+    </ion-item>
+
+    <ion-item color="itemTrasparent">
+      <ion-label>{{"Birth Details" | translate }}<span class="prefered"> ({{"Prefered" | translate }})</span></ion-label>
+      <ion-radio value='birthBased' class="service-type"></ion-radio>
+    </ion-item>
+  </ion-list>
+  <br>
+  <button ion-button full round (click)="nextPage(serviceType)">{{"Next" | translate }} !</button>
+  </div>
+</ion-content>

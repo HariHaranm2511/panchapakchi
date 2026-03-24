@@ -1,0 +1,14 @@
+{
+  "name": "Ionic",
+  "short_name": "Ionic",
+  "start_url": "index.html",
+  "display": "standalone",
+  "icons": [{
+    "src": "assets/imgs/logo.png",
+    "sizes": "512x512",
+    "type": "image/png"
+  }],
+  "background_color": "#4e8ef7",
+  "theme_color": "#4e8ef7",
+  "play_store_key":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAhWWOPqR3B4yHac+rPe7Bk77z2KPpdRiT6esN0kxzq/Aagr+jBoDdtSMyTyM5bk+boyWie/fDWg37b9/SW1Fh32Xz7wGNNimtKFS1JJx33ksWt0wZ6dyhMocmWQ4RklLMYtR2yS66J0wRU1pkIO5nnHF9wwv9Qw99IBX00bNSVHHxclM1ybiX6PQOKXDu/SjEl2MHmVapx+ND/JhjxyRROVjU5FOu5nI2NfIaS5maPzZsV5jiFvMwgQrfE5F85Mx/q+TeJVuAAqKm3ovy9FRM8eo6inUE0lEnuvq45JogWWEcqOexv6kyWaKXrL/cMY5i1xda0x5EcUvxjUhPEaZbSQIDAQAB"
+}

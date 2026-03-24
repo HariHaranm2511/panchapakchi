@@ -1,0 +1,88 @@
+<ion-header>
+  <ion-navbar color="transparent">
+    <ion-title>
+      {{"About" | translate }}
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content>
+
+<ion-card>
+
+  <ion-card-header color="light">
+    <b *ngIf="global.english" class="cardheader">{{"Panchapakshi" | translate }}</b>
+    <b *ngIf="global.tmlhd">{{"Panchapakshi" | translate }}</b>
+  </ion-card-header>
+
+  <ion-card-content>
+
+    <img src="img/app-logo.png" class="cardImg">
+
+    <p>{{"Panchapakshi astrology provides accurate knowledge of your strength and weakness for a particular hour of a particular day. You can find out the best and worst intraday timings based on your stellar bird and also about the strong and weak directions for any given day and moment." | translate }}</p>
+
+    <p>{{"Each individual has not only a birth star but also a birth bird or stellar bird. Each day is divided into five equal time periods. The five birds are in any one of the five activities of eating, walking, ruling, sleeping, dying  during the five divisions of 12 hours of day and night of each day of the week. The functional patterns of the birds vary during the week days and also during the bright half phase and dark half of the Moon." | translate }}</p>
+
+    <p>{{"Among the five activities, Ruling is best and dying is worst. All the rest of the activities are graded in between accordingly. All important activities should be accomplished when one`s stellar bird is ruling in main period and if possible in sub-period too. Generally the bird is determined by two methods, one with birth star and other by the syllable of the name." | translate }}</p>
+
+    <p class="note">{{"Find your ruling bird from the table below. It varies based on the Moon phase at the time of your birth." | translate }}</p>
+
+    <table>
+      <tr class="table_hdr">
+        <td>{{"Waxing Moon" | translate }}</td>
+        <td>{{"Waning Moon" | translate }}</td>
+      </tr>
+      <tr class="table_sub_hdr">
+        <td>{{"Bird" | translate }}</td>
+        <td>{{"Bird" | translate }}</td>
+      </tr>
+      <tr class="table_ctn">
+        <td>{{"Vulture" | translate }}</td>
+        <td>{{"Peacock" | translate }}</td>
+      </tr>
+      <tr class="table_ctn">
+        <td>{{"Owl" | translate }}</td>
+        <td>{{"Rooster" | translate }}</td>
+      </tr>
+      <tr class="table_ctn">
+        <td>{{"Crow" | translate }}</td>
+        <td>{{"Crow" | translate }}</td>
+      </tr>
+      <tr class="table_ctn">
+        <td>{{"Rooster" | translate }}</td>
+        <td>{{"Owl" | translate }}</td>
+      </tr>
+      <tr class="table_ctn">
+        <td>{{"Peacock" | translate }}</td>
+        <td>{{"Vulture" | translate }}</td>
+      </tr>
+    </table>
+
+    <h3 class="note">{{"Note" | translate }}:</h3>
+    
+    <p class="note">{{"The start and end time mentioned for each activity in the app may overlap +/- 1 minute between activities." | translate }}</p>
+
+  </ion-card-content>
+
+</ion-card>
+
+<ion-card>
+
+  <ion-card-header color="light">
+    <b>{{"AstroVed" | translate }}</b>
+  </ion-card-header>
+
+  <ion-card-content>
+
+  	<img src="img/astroved_logo.png" class="cardImg">
+    
+    <p>{{"AstroVed provides various Vedic astrology services to effectively guide you in the areas related with career, finances, relationships, health, and many more.Our detailed and personalized reports will not only make you aware of the favorable and unfavorable times ahead, but also guide you with possible remedies to deal with the challenging times." | translate }}</p>
+
+    <p>{{"Please visit our website www.astroved.com to find about other interesting products and services and share it with your friends. Do not forget to give your valuable feedback and ratings as they will help us improve our applications" | translate }} <a hreft="www.astroved.com" (click)="astrovedLinkClick()">www.astroved.com</a></p>
+  </ion-card-content>
+
+</ion-card>
+
+<p class="text-align-center">{{"2018 AstroVed.com All Rights Reserved." | translate }}</p>
+
+</ion-content>

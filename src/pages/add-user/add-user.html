@@ -1,0 +1,40 @@
+<ion-header>
+
+  <ion-navbar color="transparent">
+    <ion-title>
+      {{"Add User" | translate}} 
+    </ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+<ion-content padding>
+	<h6 *ngIf="global.tmlhd">
+		{{"Choose an option of your choice to proceed." | translate }}
+	</h6>
+	<h6 *ngIf="global.english">
+		{{"Choose an option of your choice to proceed." | translate }}
+	</h6>
+
+	<br>
+
+	<ion-list radio-group [(ngModel)]="serviceType">
+	<ion-item color="itemTrasparent">
+	  <ion-label>{{"Name" | translate }}</ion-label>
+	  <ion-radio value='nameBased' class="service-type"></ion-radio>
+	</ion-item>
+
+	<ion-item color="itemTrasparent">
+	  <ion-label>{{"Nakshatra" | translate }}</ion-label>
+	  <ion-radio value='nakshatraBased' class="service-type"></ion-radio>
+	</ion-item>
+
+	<ion-item color="itemTrasparent">
+	  <ion-label>{{"Birth Details" | translate }}<span class="prefered"> ({{"Prefered" | translate }})</span></ion-label>
+	  <ion-radio value='birthBased' class="service-type"></ion-radio>
+	</ion-item>
+	</ion-list>
+	<br>
+	<button ion-button full round (click)="nextPage(serviceType)">{{"Next" | translate }} !</button>
+
+</ion-content>

@@ -1,0 +1,219 @@
+<!--
+  Generated template for the Bird page.
+
+  See http://ionicframework.com/docs/v2/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar color="transparent">
+	<ion-title>
+    	{{"BIRD ACTION" | translate }}
+	</ion-title>
+	<ion-buttons *ngIf="!isCurrentTime && isCurrentDate"  end>
+		<button ion-button (click)="goToCurrentTime()" small>{{"Now" | translate }}</button>
+	</ion-buttons>
+	<ion-buttons *ngIf="!isCurrentDate" end>
+		<button ion-button (click)="goToCurrentDate()" small>{{"Today" | translate }}</button>
+	</ion-buttons>
+	<ion-buttons end>
+		<button ion-button menuToggle icon-only>
+			<ion-icon name="more"></ion-icon>
+		</button>
+	</ion-buttons>
+</ion-navbar>
+
+</ion-header>
+
+<ion-content id="birdContent" class="{{global.birdName}}" padding>
+	<div class="ctn-hdr">
+      	<div *ngIf="global.actionMethod=='nameBased' && global.english">
+      		{{global.userName | translate }} ({{ "Name Based" | translate }})
+      	</div>
+      	<div class="tamil" *ngIf="global.actionMethod=='nameBased' && global.tmlhd">
+      		{{global.userName | translate }} ({{ "Name Based" | translate }})
+      	</div>
+
+      	<div *ngIf="global.actionMethod=='nakshatraBased' && global.english">
+      		{{global.userName | translate }} - {{global.nakshatraName | translate }} ({{"Based On Nakshatra" | translate }})
+      	</div>
+      	<div  class="tamil-action-method" *ngIf="global.actionMethod=='nakshatraBased' && global.tmlhd">
+      		{{global.userName | translate }} - {{global.nakshatraName | translate }} ({{"Based On Nakshatra" | translate }})
+      	</div>
+
+      	<div *ngIf="global.actionMethod=='birthBased' && global.english">
+      		{{global.userName | translate }} - {{global.nakshatraName | translate }} ({{"Based On Birth Details" | translate }})
+      	</div>
+      	<div class="tamil-action-method" *ngIf="global.actionMethod=='birthBased' && global.tmlhd">
+      		{{global.userName | translate }} - {{global.nakshatraName | translate }} ({{"Based On Birth Details" | translate }})
+      	</div>
+
+		<div (click)="actionDateChange()">
+			{{ mjs(global.actionDate).local() | amDateFormat: 'dddd' | translate }} 
+			{{ mjs(global.actionDate).local() | amDateFormat: 'MMM' | translate }} 
+			{{ mjs(global.actionDate).local() | amDateFormat: ' D, YYYY' }} 
+			<ion-icon name="calendar"></ion-icon>
+		</div>
+	</div>
+
+	<div class="bird-action-datatime">
+		<div class="meater-img">
+			<img *ngIf="global.actionName=='Rule'" src="img/meter/meter-icon1.png">
+			<img *ngIf="global.actionName=='Eat'" src="img/meter/meter-icon2.png">
+			<img *ngIf="global.actionName=='Walk'" src="img/meter/meter-icon3.png">
+			<img *ngIf="global.actionName=='Sleep'" src="img/meter/meter-icon4.png">
+			<img *ngIf="global.actionName=='Die'" src="img/meter/meter-icon5.png">
+		</div>
+
+		<div class="bird-action-time" *ngIf="findTime(global.startTime) && global.enbirdtime">
+			{{global.startTime}} TO {{global.endTime}}
+		</div>
+		<div class="bird-action-time" *ngIf="findTime1(global.startDateTime) && global.hibirdtime">
+			{{ sTime1}} {{mjs(global.startDateTime).local() | amDateFormat: 'hh:mm'}} {{ "to" | translate }} {{mjs(global.endDateTime).local() | amDateFormat: 'hh:mm'}} {{"up" | translate  }}
+		</div>
+		<div class="bird-action-time tamil"  *ngIf="findTime(global.startDateTime) && global.tmbirdtime">
+			{{ sTime}}	{{mjs(global.startDateTime).local() | amDateFormat: 'hh:mm'}} {{ "to" | translate }} {{mjs(global.endDateTime).local() | amDateFormat: 'hh:mm'}} {{"up" | translate  }}
+		</div>
+
+		<div class="bird-action" *ngIf="global.english">{{"BIRD ACTION" | translate }} : {{global.actionName | translate }} 
+			( <span *ngIf="global.actionName=='Rule'" class="{{global.actionName}}">{{"EXCELLENT" | translate }}</span>
+			<span *ngIf="global.actionName=='Eat'" class="{{global.actionName}}">{{"GOOD" | translate }}</span>
+			<span *ngIf="global.actionName=='Walk'" class="{{global.actionName}}">{{"AVERAGE" | translate }}</span>
+			<span *ngIf="global.actionName=='Sleep' && global.enactionname" class="{{global.actionName}}" class="tmactionname">{{"BAD" | translate }}</span>
+			<span *ngIf="global.actionName=='Sleep' && global.tmactionname" class="{{global.actionName}}">{{"BAD" | translate }}</span>
+			<span *ngIf="global.actionName=='Die'" class="{{global.actionName}}">{{"DIFFICULT" | translate }}</span>)
+		</div>
+		<div class="bird-action tamil" *ngIf="global.tmlhd">{{"BIRD ACTION" | translate }} : {{global.actionName | translate }} 
+			( <span *ngIf="global.actionName=='Rule'" class="{{global.actionName}}">{{"EXCELLENT" | translate }}</span>
+			<span *ngIf="global.actionName=='Eat'" class="{{global.actionName}}">{{"GOOD" | translate }}</span>
+			<span *ngIf="global.actionName=='Walk'" class="{{global.actionName}}">{{"AVERAGE" | translate }}</span>
+			<span *ngIf="global.actionName=='Sleep' && global.enactionname" class="{{global.actionName}}" class="tmactionname">{{"BAD" | translate }}</span>
+			<span *ngIf="global.actionName=='Sleep' && global.tmactionname" class="{{global.actionName}}">{{"BAD" | translate }}</span>
+			<span *ngIf="global.actionName=='Die'" class="{{global.actionName}}">{{"DIFFICULT" | translate }}</span>)
+		</div>
+	</div>
+
+	<div class="ctn-foo">
+		<span *ngIf="!birdSlides.isBeginning()" class="previous-action">
+		<!--{{"PREVIOUS" | translate }}:-->
+		<ion-icon name="ios-arrow-back"></ion-icon> 
+		<ion-icon name="ios-arrow-back"></ion-icon> 
+			{{previousAction | translate }}(
+			<span *ngIf="previousAction=='Rule'" class="{{previousAction}}">{{"EXCELLENT" | translate }}</span>
+			<span *ngIf="previousAction=='Eat'" class="{{previousAction}}">{{"GOOD" | translate }}</span>
+			<span *ngIf="previousAction=='Walk'" class="{{previousAction}}">{{"AVERAGE" | translate }}</span>
+			<span *ngIf="previousAction=='Sleep'" class="{{previousAction}}">{{"BAD" | translate }}</span>
+			<span *ngIf="previousAction=='Die'" class="{{previousAction}}">{{"DIFFICULT" | translate }}</span>)
+		</span>
+		<span *ngIf="!birdSlides.isEnd()" class="next-action">
+			<!--{{"NEXT" | translate }}: -->
+			<span *ngIf="birdSlides.isBeginning()">
+				{{global.getNextAction(0)}} (
+				<span *ngIf="global.getNextAction(0)=='Rule'" class="{{global.getNextAction(0)}}">{{"EXCELLENT" | translate }}</span>
+				<span *ngIf="global.getNextAction(0)=='Eat'" class="{{global.getNextAction(0)}}">{{"GOOD" | translate }}</span>
+				<span *ngIf="global.getNextAction(0)=='Walk'" class="{{global.getNextAction(0)}}">{{"AVERAGE" | translate }}</span>
+				<span *ngIf="global.getNextAction(0)=='Sleep'" class="{{global.getNextAction(0)}}">{{"BAD" | translate }}</span>
+				<span *ngIf="global.getNextAction(0)=='Die'" class="{{global.getNextAction(0)}}">{{"DIFFICULT" | translate }}</span>)
+			</span>
+			<span *ngIf="!birdSlides.isBeginning()">
+				{{nextAction | translate }} (
+				<span *ngIf="nextAction=='Rule'" class="{{nextAction}}">{{"EXCELLENT" | translate }}</span>
+				<span *ngIf="nextAction=='Eat'" class="{{nextAction}}">{{"GOOD" | translate }}</span>
+				<span *ngIf="nextAction=='Walk'" class="{{nextAction}}">{{"AVERAGE" | translate }}</span>
+				<span *ngIf="nextAction=='Sleep'" class="{{nextAction}}">{{"BAD" | translate }}</span>
+				<span *ngIf="nextAction=='Die'" class="{{nextAction}}">{{"DIFFICULT" | translate }}</span> )
+			</span>
+			<ion-icon name="ios-arrow-forward"></ion-icon>
+			<ion-icon name="ios-arrow-forward"></ion-icon>
+		</span>
+	</div>
+
+	<ion-slides (ionSlideDidChange)="slideChanged()" #birdSlides>
+		<ion-slide *ngFor="let action of global.birdActions">
+
+			<div class="slide-good-to-do-hdr" *ngIf="global.english">
+				{{"GOOD TO DO" | translate }}
+			</div>
+			<div class="slide-good-to-do-hdr gtdheader" *ngIf="global.tmlhd">
+				{{"GOOD TO DO" | translate }}
+			</div>
+
+			<div *ngIf="action.Action=='Rule' && global.english" class="good-to-do">
+				{{"Go ahead.  Good to start new project and assignments. Ideal time for performance and hardwork. Right period to start new relationships and businesses" | translate }}
+			</div>
+			<div *ngIf="action.Action=='Rule' && global.tmlhd" class="good-to-do gtdheader">
+				{{"Go ahead.  Good to start new project and assignments. Ideal time for performance and hardwork. Right period to start new relationships and businesses" | translate }}
+			</div>
+
+			<div *ngIf="action.Action=='Eat' && global.english" class="good-to-do">
+				{{"Good time to make positive changes. Make decisions that keep you going. Take choices that have positive impact. Perfect time for kick starting new things and plans" | translate }}
+			</div>
+			<div *ngIf="action.Action=='Eat' && global.tmlhd" class="good-to-do gtdheader">
+				{{"Good time to make positive changes. Make decisions that keep you going. Take choices that have positive impact. Perfect time for kick starting new things and plans" | translate }}
+			</div>
+
+			<div *ngIf="action.Action=='Walk' && global.english" class="good-to-do">
+				{{"Take time to look, what you are doing. Make any adjustments if they are needed. Believe in yourself. Best time for introspection and self-analysis" | translate }}
+			</div>
+			<div *ngIf="action.Action=='Walk' && global.tmlhd" class="good-to-do gtdheader">
+				{{"Take time to look, what you are doing. Make any adjustments if they are needed. Believe in yourself. Best time for introspection and self-analysis" | translate }}
+			</div>
+
+			<div *ngIf="action.Action=='Sleep' && global.english" class="good-to-do">
+				{{"Indulge in any activity with caution. Let go the possessive and negative attitude. Allot time for doing inner work and meditation. Never develop hostilities with neighbors, friends and colleagues. Obey the rules and regulations" | translate }}
+			</div>
+			<div *ngIf="action.Action=='Sleep' && global.tmlhd" class="good-to-do gtdheader">
+				{{"Indulge in any activity with caution. Let go the possessive and negative attitude. Allot time for doing inner work and meditation. Never develop hostilities with neighbors, friends and colleagues. Obey the rules and regulations" | translate }}
+			</div>
+
+			<div *ngIf="action.Action=='Die' && global.english" class="good-to-do">
+				{{"Try to remain positive. Postpone major decisions. Chant Mantras for peaceful mind. Adhere to patience. Don’t be impulsive. Never take major decisions in family, relationship or business" | translate }}
+			</div>
+			<div *ngIf="action.Action=='Die' && global.tmlhd" class="good-to-do gtdheader">
+				{{"Try to remain positive. Postpone major decisions. Chant Mantras for peaceful mind. Adhere to patience. Don’t be impulsive. Never take major decisions in family, relationship or business" | translate }}
+			</div>
+
+			<div class="slide-good-to-avoid-hdr" *ngIf="global.english">
+				{{"GOOD TO AVOID" | translate }}
+			</div>
+			<div class="slide-good-to-avoid-hdr gtdheader" *ngIf="global.tmlhd">
+				{{"GOOD TO AVOID" | translate }}
+			</div>
+
+			<div *ngIf="action.Action=='Rule' && global.english" class="good-to-avoid">
+				{{"Never back track your plans and ambition. Never waste time on unnecessary things" | translate }}
+			</div>
+			<div *ngIf="action.Action=='Rule' && global.tmlhd" class="good-to-avoid gtdheader">
+				{{"Never back track your plans and ambition. Never waste time on unnecessary things" | translate }}
+			</div>
+
+			<div *ngIf="action.Action=='Eat' && global.english" class="good-to-avoid">
+				{{"Never shy away from challenges and confrontation.  Avoid postponing important works and activities" | translate }}
+			</div>
+			<div *ngIf="action.Action=='Eat' && global.tmlhd" class="good-to-avoid gtdheader">
+				{{"Never shy away from challenges and confrontation.  Avoid postponing important works and activities" | translate }}
+			</div>
+
+			<div *ngIf="action.Action=='Walk' && global.english" class="good-to-avoid">
+				{{"Never make hasty decisions. Never feel guilty. Don’t look back at mistakes you've done. Don’t deviate from the plan" | translate }}
+			</div>
+			<div *ngIf="action.Action=='Walk' && global.tmlhd" class="good-to-avoid gtdheader">
+				{{"Never make hasty decisions. Never feel guilty. Don’t look back at mistakes you've done. Don’t deviate from the plan" | translate }}
+			</div>
+
+			<div *ngIf="action.Action=='Sleep' && global.english" class="good-to-avoid">
+				{{"Never enter into gossips, arguments with superiors. Avoid confrontation with the powerful. Don’t initiate important things" | translate }}
+			</div>
+			<div *ngIf="action.Action=='Sleep' && global.tmlhd" class="good-to-avoid gtdheader">
+				{{"Never enter into gossips, arguments with superiors. Avoid confrontation with the powerful. Don’t initiate important things" | translate }}
+			</div>
+
+			<div *ngIf="action.Action=='Die' && global.english" class="good-to-avoid">
+				{{"Avoid making new investments and business venture.  Avoid money transactions or business deals" | translate }}
+			</div>
+			<div *ngIf="action.Action=='Die' && global.tmlhd" class="good-to-avoid gtdheader">
+				{{"Avoid making new investments and business venture.  Avoid money transactions or business deals" | translate }}
+			</div>
+		</ion-slide>
+	</ion-slides>
+</ion-content>

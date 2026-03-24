@@ -1,0 +1,40 @@
+page-howtouse {
+	ion-content div, table {
+		line-height: 1.5;
+		text-align: justify;
+	}
+	ion-content table {
+		width: 100%;
+	}
+	ion-content table tr {
+		maring-top: 2%;
+		xt-align: center;
+	}
+	.action, .color-code {
+		display: inline;
+	}
+	.color-code {
+		display: inline;
+		border-radius: 5px;
+	}
+	.rule {
+		background-color: #85C42D;
+		color: #85C42D;
+	}
+	.eat {
+		background-color: #56C14D;
+		color: #56C14D;
+	}
+	.walk {
+		background-color: #F2BD15;
+		color: #F2BD15;
+	}
+	.sleep {
+		background-color: #F47E1E;
+		color: #F47E1E;
+	}
+	.die {
+		background-color: #F94537;
+		color: #F94537;
+	}
+}
